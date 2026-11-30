@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your CampusFind reports and claims.">
+    <title>My Dashboard | CampusFind</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a href="../index.html" class="brand">
+        <span class="brand-icon">C</span>
+        Campus<span>Find</span>
+    </a>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="items.html">Explore Items</a>
+        <a href="report.html">Report an Item</a>
+    </nav>
+
+    <button id="logoutButton" class="logout-button">Log out ↗</button>
+</header>
+
+<main class="dashboard">
+
+    <section class="welcome">
+        <div>
+            <span class="eyebrow">YOUR CAMPUS ACTIVITY</span>
+            <h1>My Dashboard<span>.</span></h1>
+            <p>Manage your reports and follow their progress.</p>
+        </div>
+
+        <a href="report.html" class="primary-button">＋ Report an Item</a>
+    </section>
+
+    <section class="profile-strip">
+        <div class="avatar" id="userAvatar">U</div>
+        <div>
+            <span class="muted">WELCOME BACK</span>
+            <h2 id="userName">CampusFind Member</h2>
+            <p id="userEmail">Your account activity at a glance.</p>
+        </div>
+        <span class="member-badge">✓ Verified Account</span>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span class="stat-icon purple">▤</span>
+            <p>Total Reports</p>
+            <h2 id="totalReports">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon orange">◷</span>
+            <p>Pending Review</p>
+            <h2 id="pendingReports">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon green">✓</span>
+            <p>Approved Reports</p>
+            <h2 id="approvedReports">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-icon blue">↗</span>
+            <p>Resolved Reports</p>
+            <h2 id="resolvedReports">—</h2>
+        </article>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR SUBMISSIONS</span>
+                <h2>My Reports</h2>
+                <p>Track the status of items you have reported.</p>
+            </div>
+            <a href="report.html" class="text-link">＋ New Report</a>
+        </div>
+
+        <div class="filter-row">
+            <button class="filter-button active" data-filter="All">All Reports</button>
+            <button class="filter-button" data-filter="Pending">Pending</button>
+            <button class="filter-button" data-filter="Approved">Approved</button>
+            <button class="filter-button" data-filter="Resolved">Resolved</button>
+        </div>
+
+        <div id="reportsContainer" class="reports-container">
+            <div class="loading-state">Loading your reports...</div>
+        </div>
+    </section>
+
+    <section class="content-card claim-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">RECOVERY ACTIVITY</span>
+                <h2>Claim Activity</h2>
+                <p>Claim requests associated with your submitted found reports.</p>
+            </div>
+        </div>
+
+        <div id="claimsContainer" class="claims-container">
+            <div class="loading-state">Loading claim activity...</div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CampusFind · Connecting people with what matters.
+</footer>
+
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

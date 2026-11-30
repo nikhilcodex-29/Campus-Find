@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details | CampusFind</title>
+ <link rel="stylesheet" href="../css/items-details.css">
+<script src="item-details.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="../index.html" class="logo">Campus<span>Find</span></a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="items.html">Browse Items</a>
+    <a href="report.html">Report Item</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<main class="container">
+  <a href="items.html" class="back-link">← Back to items</a>
+
+  <section id="itemDetails" class="details-card">
+    <p class="loading">Loading item details...</p>
+  </section>
+
+  <section id="matchesSection" class="matches-section" hidden>
+    <div class="section-heading">
+      <span class="eyebrow">SMART MATCHING</span>
+      <h2>Potentially Matching Items</h2>
+      <p>CampusFind compares item categories, descriptions and locations.</p>
+    </div>
+
+    <div id="matchesContainer" class="matches-grid"></div>
+  </section>
+
+  <section id="claimSection" class="claim-card" hidden>
+    <span class="eyebrow">CLAIM VERIFICATION</span>
+    <h2>Is this your item?</h2>
+    <p>Explain why you believe this item belongs to you. Include identifying details that can help verify your claim.</p>
+
+    <form id="claimForm">
+      <label for="claimMessage">Your claim explanation</label>
+      <textarea
+        id="claimMessage"
+        rows="5"
+        minlength="10"
+        maxlength="1000"
+        placeholder="Describe identifying details or proof of ownership..."
+        required></textarea>
+
+      <button type="submit" id="claimButton">
+        Submit Claim Request
+      </button>
+    </form>
+
+    <p id="claimMessageStatus" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  © 2026 CampusFind · Reuniting people with their belongings.
+</footer>
+
+</body>
+</html>

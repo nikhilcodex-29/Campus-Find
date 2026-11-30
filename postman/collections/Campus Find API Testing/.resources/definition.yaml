@@ -1,0 +1,5 @@
+$kind: collection
+variables:
+  - key: json_web_token_13z5
+    secret: true
+    disabled: false

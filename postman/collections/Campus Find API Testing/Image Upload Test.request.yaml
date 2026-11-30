@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:5000/api/items/upload-image
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: image
+      src:
+        - /C:/Users/Nikhil/Downloads/roti.jpg
+      description: ""
+      disabled: false
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_13z5}}"
+order: 4000

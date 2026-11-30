@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Login to your CampusFind account.">
+
+    <title>Login | CampusFind</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Separate Login CSS -->
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+
+    <main class="login-layout">
+
+        <!-- LEFT BRAND SECTION -->
+        <section class="brand-panel">
+
+            <a href="../index.html" class="brand-logo">
+                <span class="brand-icon">C</span>
+                <span>Campus<span>Find</span></span>
+            </a>
+
+            <div class="brand-content">
+
+                <span class="brand-badge">
+                    YOUR CAMPUS COMMUNITY
+                </span>
+
+                <h1>
+                    Every lost item<br>
+                    has a <span>way home.</span>
+                </h1>
+
+                <p>
+                    Discover campus listings, report lost belongings
+                    and help your community reconnect with what matters.
+                </p>
+
+                <div class="brand-features">
+                    <div>✓ &nbsp; Safe campus community</div>
+                    <div>✓ &nbsp; Verified item claims</div>
+                    <div>✓ &nbsp; Easy lost and found tracking</div>
+                </div>
+
+            </div>
+
+            <p class="brand-footer">
+                © 2026 CampusFind. All rights reserved.
+            </p>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+        <section class="login-panel">
+
+            <div class="login-card">
+
+                <a href="../index.html" class="mobile-logo">
+                    <span class="brand-icon">C</span>
+                    Campus<span>Find</span>
+                </a>
+
+                <div class="login-heading">
+
+                    <span class="section-label">WELCOME BACK</span>
+
+                    <h2>Sign in to your account.</h2>
+
+                    <p>
+                        Enter your registered email and password to continue.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" id="loginButton" class="login-button">
+                        Sign In <span>→</span>
+                    </button>
+
+                    <p id="formMessage" class="form-message" role="status"></p>
+
+                </form>
+
+
+                <div class="register-link">
+                    Don't have an account?
+                    <a href="register.html">Create account</a>
+                </div>
+
+
+                <a href="../index.html" class="back-home">
+                    ← Back to homepage
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOGIN FUNCTIONALITY -->
+    <script>
+
+        const API_BASE_URL = "http://localhost:5000/api";
+
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+        const formMessage = document.getElementById("formMessage");
+        const passwordInput = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+
+        // Show / Hide Password
+        togglePassword.addEventListener("click", () => {
+
+            const hidden = passwordInput.type === "password";
+
+            passwordInput.type = hidden ? "text" : "password";
+
+            togglePassword.textContent = hidden ? "Hide" : "Show";
+
+        });
+
+
+        // Login Form Submission
+        loginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            formMessage.textContent = "";
+            formMessage.className = "form-message";
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Signing in...";
+
+
+            const email = document.getElementById("email").value.trim();
+            const password = passwordInput.value;
+
+
+            try {
+
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+
+                });
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || data.error || "Invalid email or password."
+                    );
+
+                }
+
+
+                const token =
+                    data.token ||
+                    data.accessToken ||
+                    data.data?.token;
+
+                const user =
+                    data.user ||
+                    data.data?.user;
+
+
+                if (!token) {
+
+                    throw new Error(
+                        "Authentication token was not returned by the server."
+                    );
+
+                }
+
+
+                localStorage.setItem("campusFindToken", token);
+
+                if (user) {
+                    localStorage.setItem(
+                        "campusFindUser",
+                        JSON.stringify(user)
+                    );
+                }
+
+
+                formMessage.textContent = "Login successful! Redirecting...";
+                formMessage.classList.add("success");
+
+                setTimeout(() => {
+
+                   window.location.href = "dashboard.html";
+
+                }, 1000);
+
+
+            } catch (error) {
+
+                formMessage.textContent =
+                    error.message === "Failed to fetch"
+                        ? "Cannot connect to the server. Check your backend."
+                        : error.message;
+
+                formMessage.classList.add("error");
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Sign In →";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Items | CampusFind</title>
+  <link rel="stylesheet" href="../css/items.css">
+  <script src="../js/items.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="../index.html" class="logo">Campus<span>Find</span></a>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="items.html" class="active">Browse Items</a>
+    <a href="report.html">Report Item</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="login.html" id="accountLink">Login</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow">CAMPUS COMMUNITY</span>
+    <h1>Find what you've <span>lost.</span></h1>
+    <p>Explore reported lost and found belongings across your campus.</p>
+  </section>
+
+  <section class="search-panel">
+    <input id="searchInput" type="search"
+      placeholder="Search item name or description...">
+
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Books">Books</option>
+      <option value="Accessories">Accessories</option>
+      <option value="Documents">Documents</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <select id="typeFilter">
+      <option value="">Lost & Found</option>
+      <option value="Lost">Lost</option>
+      <option value="Found">Found</option>
+    </select>
+
+    <button id="searchButton">Search</button>
+  </section>
+
+  <div class="results-heading">
+    <div>
+      <h2>Recently reported items</h2>
+      <p id="resultCount">Loading items...</p>
+    </div>
+    <button id="resetButton" class="reset-button">Clear filters</button>
+  </div>
+
+  <section id="itemsGrid" class="items-grid">
+    <p class="loading">Loading campus items...</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 CampusFind · Reuniting people with their belongings.</p>
+</footer>
+
+</body>
+</html>

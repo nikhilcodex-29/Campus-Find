@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Item | CampusFind</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/report.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">C</span>
+            <span>Campus<span class="highlight">Find</span></span>
+        </a>
+
+        <a href="../index.html" class="back-link">← Back to Home</a>
+    </header>
+
+
+    <main class="page-container">
+
+        <section class="page-heading">
+            <span class="eyebrow">HELP YOUR COMMUNITY</span>
+
+            <h1>Report an item<span>.</span></h1>
+
+            <p>
+                Whether you've lost something or found something,
+                let's help it find its way home.
+            </p>
+        </section>
+
+
+        <section class="form-layout">
+
+            <div class="form-card">
+
+                <div class="form-heading">
+                    <h2>Item information</h2>
+                    <p>Fill in the details below to submit your report.</p>
+                </div>
+
+
+                <form id="reportForm">
+
+                    <div class="field-group">
+                        <label>What would you like to report?</label>
+
+                        <div class="type-options">
+
+                            <label class="type-option selected">
+                                <input type="radio" name="itemType" value="Lost" checked>
+
+                                <span class="type-icon">⌕</span>
+
+                                <span>
+                                    <strong>Lost Item</strong>
+                                    <small>I lost something</small>
+                                </span>
+                            </label>
+
+
+                            <label class="type-option">
+                                <input type="radio" name="itemType" value="Found">
+
+                                <span class="type-icon found-icon">✓</span>
+
+                                <span>
+                                    <strong>Found Item</strong>
+                                    <small>I found something</small>
+                                </span>
+                            </label>
+
+                        </div>
+                    </div>
+
+
+                    <div class="field-group">
+                        <label for="title">Item Name *</label>
+
+                        <input type="text" id="title" name="title" placeholder="e.g. Samsung Earbuds" maxlength="100"
+                            required>
+                    </div>
+
+
+                    <div class="field-group">
+                        <label for="category">Category *</label>
+
+                        <select id="category" name="category" required>
+
+                            <option value="">Select a category</option>
+
+                            <option value="Electronics">Electronics</option>
+                            <option value="Books">Books</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="ID Cards">ID Cards</option>
+                            <option value="Bags">Bags</option>
+                            <option value="Keys">Keys</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="field-group">
+                        <label for="description">Description *</label>
+
+                        <textarea id="description" name="description" rows="5" maxlength="1000"
+                            placeholder="Describe the item, its colour, brand and other identifying details..."
+                            required></textarea>
+
+                        <small class="field-hint">
+                            Include identifying details to help verify ownership.
+                        </small>
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="field-group">
+                            <label for="location">Location *</label>
+
+                            <input type="text" id="location" name="location" maxlength="150"
+                                placeholder="e.g. College Library" required>
+                        </div>
+
+
+                        <div class="field-group">
+                            <label for="date">Date *</label>
+
+                            <input type="date" id="date" name="date" required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="field-group">
+
+                        <label for="image">Item Photograph</label>
+
+                        <div class="upload-area">
+
+                            <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+
+                            <label for="image" class="upload-label">
+
+                                <span class="upload-icon">↑</span>
+
+                                <strong>Choose an image</strong>
+
+                                <small>
+                                    JPG, PNG or WEBP · Maximum 5 MB
+                                </small>
+
+                            </label>
+
+                            <div id="imagePreview" class="image-preview"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+
+
+                    <button type="submit" id="submitButton" class="submit-button">
+                        Submit Report <span>→</span>
+                    </button>
+
+
+                    <p class="form-note">
+                        Your report will be reviewed by an administrator
+                        before appearing in public listings.
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <aside class="info-card">
+
+                <div class="info-icon">✦</div>
+
+                <span class="eyebrow">CAMPUS COMMUNITY</span>
+
+                <h2>Small actions make a big difference.</h2>
+
+                <p>
+                    Your report could help another student recover
+                    something important.
+                </p>
+
+
+                <div class="info-point">
+                    <span>✓</span>
+                    Provide accurate details
+                </div>
+
+                <div class="info-point">
+                    <span>✓</span>
+                    Add a clear photograph
+                </div>
+
+                <div class="info-point">
+                    <span>✓</span>
+                    Mention the correct location
+                </div>
+
+
+                <div class="review-note">
+                    <strong>What happens next?</strong>
+
+                    <p>
+                        Your submission enters pending review.
+                        Once approved, it becomes visible in campus listings.
+                    </p>
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2026 CampusFind. Connecting people with what matters.
+    </footer>
+
+
+    <script src="./report.js"></script>
+
+</body>
+
+</html>

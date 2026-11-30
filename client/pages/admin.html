@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusFind administration dashboard.">
+    <title>Admin Dashboard | CampusFind</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<header class="admin-header">
+    <a href="../index.html" class="brand">
+        <span class="brand-icon">C</span>
+        Campus<span>Find</span>
+        <small>ADMIN</small>
+    </a>
+
+    <button id="logoutButton" class="logout-button">Log out ↗</button>
+</header>
+
+<main class="admin-container">
+
+    <section class="admin-welcome">
+        <span class="eyebrow">PLATFORM MANAGEMENT</span>
+        <h1>Admin Dashboard<span>.</span></h1>
+        <p>Review reports, manage listings and resolve campus claims.</p>
+    </section>
+
+    <div id="adminMessage" class="admin-message" role="status"></div>
+
+    <section class="admin-stats">
+        <article class="stat-card">
+            <span>Total Reports</span>
+            <h2 id="totalCount">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Pending Reports</span>
+            <h2 id="pendingCount">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Approved Reports</span>
+            <h2 id="approvedCount">—</h2>
+        </article>
+
+        <article class="stat-card">
+            <span>Resolved Reports</span>
+            <h2 id="resolvedCount">—</h2>
+        </article>
+    </section>
+
+    <section class="admin-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">MODERATION</span>
+                <h2>Pending Reports</h2>
+                <p>Review submitted items before publishing them.</p>
+            </div>
+            <button id="refreshButton" class="refresh-button">↻ Refresh</button>
+        </div>
+
+        <div id="pendingItems" class="admin-list">
+            <p class="loading">Loading pending reports...</p>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">RECOVERY MANAGEMENT</span>
+                <h2>Claim Requests</h2>
+                <p>Review ownership explanations and make a decision.</p>
+            </div>
+        </div>
+
+        <div id="claimItems" class="admin-list">
+            <p class="loading">Loading claim requests...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CampusFind · Administration Panel
+</footer>
+
+<script src="../js/admin.js"></script>
+</body>
+</html>

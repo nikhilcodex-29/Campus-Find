@@ -1,0 +1,284 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f8fc;
+  color: #182238;
+}
+
+.navbar {
+  background: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 15px #1725540c;
+}
+
+.logo {
+  color: #182238;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #4965ed;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #596477;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #4965ed;
+}
+
+.container {
+  width: min(950px, 90%);
+  margin: 45px auto 70px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #4965ed;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.details-card,
+.claim-card {
+  background: white;
+  border: 1px solid #e9edf5;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 30px #17255408;
+}
+
+.details-image {
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f0f2f8;
+  margin-bottom: 25px;
+}
+
+.image-placeholder {
+  height: 250px;
+  display: grid;
+  place-items: center;
+  background: #edf1ff;
+  border-radius: 12px;
+  color: #4965ed;
+  font-size: 55px;
+  margin-bottom: 25px;
+}
+
+.type-badge,
+.match-badge {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #edf1ff;
+  color: #4965ed;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.details-card h1 {
+  margin: 17px 0;
+  font-size: 32px;
+}
+
+.description {
+  color: #69758a;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.item-info {
+  border-top: 1px solid #edf0f5;
+  padding-top: 18px;
+}
+
+.item-info p {
+  margin: 12px 0;
+  color: #596477;
+  line-height: 1.5;
+}
+
+.matches-section {
+  margin-top: 35px;
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  color: #4965ed;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2,
+.claim-card h2 {
+  margin: 12px 0;
+  font-size: 25px;
+}
+
+.section-heading p,
+.claim-card > p {
+  color: #788397;
+  line-height: 1.7;
+}
+
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.match-card {
+  background: white;
+  border: 1px solid #e9edf5;
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.match-card h3 {
+  margin: 13px 0 9px;
+}
+
+.match-card p {
+  color: #69758a;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.match-score {
+  font-weight: 800;
+  color: #24865b;
+  font-size: 13px;
+}
+
+.match-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #4965ed;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.no-matches {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  color: #788397;
+}
+
+.claim-card {
+  margin-top: 30px;
+}
+
+.claim-card label {
+  display: block;
+  font-weight: 700;
+  margin: 20px 0 10px;
+}
+
+.claim-card textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce2ed;
+  border-radius: 9px;
+  resize: vertical;
+  font: inherit;
+  outline: none;
+}
+
+.claim-card textarea:focus {
+  border-color: #4965ed;
+}
+
+.claim-card button {
+  margin-top: 15px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #4965ed;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.claim-card button:hover {
+  background: #354fce;
+}
+
+.claim-card button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+#claimMessageStatus {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.loading {
+  color: #788397;
+  text-align: center;
+  padding: 35px;
+}
+
+footer {
+  padding: 25px;
+  background: #182238;
+  color: #cbd3e2;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  .details-card,
+  .claim-card {
+    padding: 20px;
+  }
+
+  .details-card h1 {
+    font-size: 25px;
+  }
+
+  .matches-grid {
+    grid-template-columns: 1fr;
+  }
+}

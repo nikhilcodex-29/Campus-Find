@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:5000/api/items/my-items
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"wronguser@example.com\",\r
+
+    \  \"password\": \"WrongPassword123\"\r
+
+    }"
+auth:
+  type: noauth
+order: 3000
