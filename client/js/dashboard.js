@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://campus-find-1-7y4r.onrender.com0/api";
 
 document.addEventListener("DOMContentLoaded", () => {
     const token =
@@ -164,14 +164,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${escapeHTML(item.status)}
                     </span>
 
-                    ${
-                        item.status === "Pending"
-                        ? `<button class="delete-button"
+                    ${item.status === "Pending"
+                ? `<button class="delete-button"
                              data-id="${escapeHTML(item._id)}">
                              Delete
                            </button>`
-                        : ""
-                    }
+                : ""
+            }
                 </div>
             </article>
         `).join("");
@@ -207,11 +206,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 <h3>${escapeHTML(item.title)}</h3>
 
                 <p>
-                    ${
-                        item.claimMessage
-                            ? escapeHTML(item.claimMessage)
-                            : "A claim has been associated with this report."
-                    }
+                    ${item.claimMessage
+                ? escapeHTML(item.claimMessage)
+                : "A claim has been associated with this report."
+            }
                 </p>
 
                 <span class="status-badge ${statusClass(item.status)}">

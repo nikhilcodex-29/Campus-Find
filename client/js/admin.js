@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://campus-find-1-7y4r.onrender.com0/api';
 
 const token =
   localStorage.getItem('campusFindToken') ||

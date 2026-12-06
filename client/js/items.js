@@ -1,5 +1,5 @@
-const API_URL = 'http://localhost:5000/api';
-const SERVER_URL = 'http://localhost:5000';
+const API_URL = 'https://campus-find-1-7y4r.onrender.com0/api';
+const SERVER_URL = 'https://campus-find-1-7y4r.onrender.com0';
 
 const itemsGrid = document.getElementById('itemsGrid');
 const searchInput = document.getElementById('searchInput');
@@ -129,15 +129,15 @@ function renderItems() {
 
                     <p class="item-description">
                         ${escapeHTML(
-                            item.description || 'No description provided.'
-                        )}
+            item.description || 'No description provided.'
+        )}
                     </p>
 
                     <div class="item-meta">
                         <div>
                             📍 ${escapeHTML(
-                                item.location || 'Location not specified'
-                            )}
+            item.location || 'Location not specified'
+        )}
                         </div>
 
                         <div>

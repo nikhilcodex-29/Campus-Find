@@ -116,7 +116,7 @@ Open `client/index.html` using a local development server.
 ## API Base URL
 
 ```text
-http://localhost:5000/api
+https://campus-find-1-7y4r.onrender.com0/api
 ```
 
 ## Security

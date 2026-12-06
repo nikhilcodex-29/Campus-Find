@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://campus-find-1-7y4r.onrender.com0/api";
 
 document.addEventListener("DOMContentLoaded", () => {
     initializeMobileMenu();
@@ -295,10 +295,10 @@ function getImageURL(image) {
     }
 
     if (image.startsWith("/")) {
-        return `http://localhost:5000${image}`;
+        return `https://campus-find-1-7y4r.onrender.com0${image}`;
     }
 
-    return `http://localhost:5000/${image}`;
+    return `https://campus-find-1-7y4r.onrender.com0/${image}`;
 }
 
 

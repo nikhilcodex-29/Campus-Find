@@ -1,5 +1,5 @@
 $kind: http-request
-url: http://localhost:5000
+url: https://campus-find-1-7y4r.onrender.com0
 method: GET
 body:
   type: json

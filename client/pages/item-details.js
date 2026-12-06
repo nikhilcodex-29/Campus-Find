@@ -1,5 +1,5 @@
-const API_URL = 'http://localhost:5000/api';
-const SERVER_URL = 'http://localhost:5000';
+const API_URL = 'https://campus-find-1-7y4r.onrender.com0/api';
+const SERVER_URL = 'https://campus-find-1-7y4r.onrender.com0';
 
 const params = new URLSearchParams(window.location.search);
 const itemId = params.get('id');
@@ -115,8 +115,8 @@ function renderItem(item) {
 
         <p class="description">
             ${escapeHTML(
-                item.description || 'No description available.'
-            )}
+        item.description || 'No description available.'
+    )}
         </p>
 
         <div class="item-info">
@@ -134,10 +134,10 @@ function renderItem(item) {
             <p>
                 <strong>Date:</strong>
                 ${escapeHTML(
-                    item.date
-                        ? new Date(item.date).toLocaleDateString()
-                        : 'Not specified'
-                )}
+        item.date
+            ? new Date(item.date).toLocaleDateString()
+            : 'Not specified'
+    )}
             </p>
 
             <p>
@@ -223,8 +223,8 @@ async function loadMatches() {
 
                 <p>
                     ${escapeHTML(
-                        match.description || 'No description available.'
-                    )}
+            match.description || 'No description available.'
+        )}
                 </p>
 
                 <p>
